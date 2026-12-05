@@ -32,7 +32,7 @@ import proGroupsRouter from './routes/proGroups.js';
 import marketplaceRouter from './routes/marketplace.js';
 import mediaRouter from './routes/media.js';
 import youtubeRouter from './routes/youtube.js';
-import voiceRouter from './routes/voice.js';
+import { createVoiceRouter } from './routes/voice.js';
 import emailRouter from './routes/email.js';
 
 // Load environment variables from common locations.
@@ -160,7 +160,7 @@ app.use('/api/pro-groups', proGroupsRouter);
 app.use('/api/marketplace', marketplaceRouter);
 app.use('/api/media', mediaRouter);
 app.use('/api/youtube', youtubeRouter);
-app.use('/api/voice', voiceRouter);
+app.use('/api/voice', createVoiceRouter());
 app.use('/api/email', emailRouter);
 
 // In-memory presence: worldId -> Map<userId, { user: any, avatar: any, socketIds: Set<string> }>
