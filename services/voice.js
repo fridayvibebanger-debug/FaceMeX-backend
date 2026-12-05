@@ -150,6 +150,23 @@ export function createVoiceService({
         signal: timeout.signal,
       });
       if (!response.ok) {
+        let providerError = '';
+        try {
+          const body = await response.json();
+          providerError = body?.err_code || body?.err_msg || body?.message || '';
+        } catch {
+          providerError = 'Unable to read provider error response';
+        }
+
+        console.error('Deepgram transcription failed', {
+          status: response.status,
+          providerError: String(providerError).slice(0, 300),
+          model,
+          language: selectedLanguage,
+          mimeType,
+          audioBytes: audio?.length ?? 0,
+        });
+
         throw new VoiceProviderError(
           'deepgram_request_failed',
           'Speech recognition could not process this recording.',
