@@ -153,7 +153,11 @@ export function createVoiceService({
         let providerError = '';
         try {
           const body = await response.json();
-          providerError = body?.err_code || body?.err_msg || body?.message || '';
+          providerError = [
+            body?.err_code,
+            body?.err_msg,
+            body?.message,
+          ].filter(Boolean).join(' | ');
         } catch {
           providerError = 'Unable to read provider error response';
         }
